@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-icon">🎓</div>
+    <h1>Attendance Admin</h1>
+    <p class="login-subtitle">Sign in to manage the facial recognition attendance system.</p>
+
+    <form method="post">
+      <label>Username</label>
+      <input type="text" name="username" placeholder="Enter username" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter password" required>
+
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+    
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Attendance Statistics</h1>
+
+<form method="get" class="filter-form">
+  <label>Month</label>
+  <select name="month">
+    {% for m_value, m_name in months %}
+      <option value="{{ m_value }}" {% if m_value == selected_month %}selected{% endif %}>
+        {{ m_name }}
+      </option>
+    {% endfor %}
+  </select>
+
+  <label>Year</label>
+  <input type="number" name="year" value="{{ selected_year }}" min="2000" max="2100">
+
+  <button type="submit" class="primary-btn">Apply</button>
+</form>
+
+<p class="stats-summary">
+  Showing statistics for <strong>{{ month_label }} {{ selected_year }}</strong>.
+  Total attendance days in this month: <strong>{{ total_days }}</strong>.
+</p>
+
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Days Present</th>
+    <th>Days Absent</th>
+    <th>Total Marked Days</th>
+    <th>Attendance %</th>
+  </tr>
+  {% for s in stats %}
+  <tr>
+    <td>{{ s.id }}</td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.present }}</td>
+    <td>{{ s.absent }}</td>
+    <td>{{ s.total_days }}</td>
+    <td>{{ s.percent }}%</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="date-line">{{ now|default("") }}</p>
+
+<div class="cards-row">
+  <div class="card">
+    <div class="card-title">Total Students</div>
+    <div class="card-value">{{ total_students }}</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Today's Attendance</div>
+    <div class="card-value">{{ today_present }}</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Attendance Rate</div>
+    <div class="card-value">{{ rate }}%</div>
+  </div>
+</div>
+
+<div class="grid">
+  <a class="action-card" href="{{ url_for('students_page') }}">
+    <h3>Add / View Students</h3>
+    <p>Register new students with face data and manage parents' emails.</p>
+  </a>
+  <a class="action-card" href="{{ url_for('take_attendance_page') }}">
+    <h3>Take Attendance</h3>
+    <p>Start facial recognition and send emails to all parents.</p>
+  </a>
+  <a class="action-card" href="{{ url_for('attendance_records') }}">
+    <h3>View Attendance Records</h3>
+    <p>Browse full attendance history for all students.</p>
+  </a>
+  <a class="action-card" href="{{ url_for('statistics') }}">
+    <h3>View Statistics</h3>
+    <p>See overall and individual attendance statistics.</p>
+  </a>
+</div>
+{% endblock %}

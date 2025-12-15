@@ -1,0 +1,9 @@
+student_id,student_name,date,time,status
+
+1,nikitha,2025-12-09,14:53:32,Present
+1,nikitha,2025-12-15,15:25:40,Present
+2,Rishitha,2025-12-15,15:25:40,Absent
+3,Pranay,2025-12-15,15:29:36,Absent
+4,Teja,2025-12-15,15:39:05,Absent
+5,Subhash,2025-12-15,15:39:05,Absent
+6,Gopi,2025-12-15,19:40:16,Absent

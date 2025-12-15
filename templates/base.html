@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Facial Recognition Attendance System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Facial Recognition Attendance System</div>
+    <div class="top-right">
+      {% if session.get('logged_in') %}
+        <span>Welcome, {{ session.get('admin_name', 'admin') }}</span>
+        <a class="logout-btn" href="{{ url_for('logout') }}">Logout</a>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if session.get('logged_in') %}
+  <nav class="nav">
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('students_page') }}">Students</a>
+    <a href="{{ url_for('take_attendance_page') }}">Take Attendance</a>
+    <a href="{{ url_for('attendance_records') }}">Attendance Records</a>
+    <a href="{{ url_for('statistics') }}">Statistics</a>
+  </nav>
+  {% endif %}
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
